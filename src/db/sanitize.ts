@@ -180,7 +180,12 @@ function inventoryItem(r: Row, now: string): Row | null {
   });
 }
 
-function shoppingItem(r: Row, now: string): Row | null {
+/**
+ * A shopping list row. Also checks the entries of a shopping list file
+ * (src/lib/shoppingListFile.ts), so both kinds of import follow one set of
+ * rules.
+ */
+export function shoppingItem(r: Row, now: string): Row | null {
   const name = str(r.name);
   if (!name) return null;
   const amount = positive(r.amount);

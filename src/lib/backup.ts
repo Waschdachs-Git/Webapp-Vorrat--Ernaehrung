@@ -1,6 +1,9 @@
-import { ensureSeeded } from '@/db/database';
+import { classifyWithHints, db, ensureSeeded } from '@/db/database';
 import { isRow, sanitizeDump } from '@/db/sanitize';
 import { dumpUserData, writeDump, type TableDump } from '@/db/transfer';
+import type { ShoppingItem } from '@/db/types';
+import { nowISO } from './date';
+import { type ShoppingListEntry, withoutListed } from './shoppingListFile';
 
 // v2: string ids (sync). v1 files with numeric ids still import fine because
 // ids are regenerated on import anyway.
@@ -72,4 +75,42 @@ export async function importData(text: string): Promise<ImportResult> {
   await writeDump(dump, { replace: true });
   await ensureSeeded(true);
   return { skipped };
+}
+
+export interface ShoppingImportResult {
+  /** Ids of the new entries (for undo). */
+  added: string[];
+  /** Entries left out because they are already open on the list. */
+  alreadyListed: ShoppingListEntry[];
+}
+
+/**
+ * Add the entries of a shopping list file (see parseShoppingList). Unlike
+ * importData this replaces nothing: no other table is touched, and an entry
+ * that is already open on the list is left out.
+ */
+export async function importShoppingList(
+  entries: readonly ShoppingListEntry[],
+): Promise<ShoppingImportResult> {
+  // Without a category from the file, an entry is sorted like one typed in.
+  const sorted = await Promise.all(
+    entries.map(async (entry) =>
+      entry.category ? entry : { ...entry, category: await classifyWithHints(entry.name) },
+    ),
+  );
+  // Look and add in one transaction, so the check for duplicates sees the
+  // list exactly as it is when the entries go in.
+  return db.transaction('rw', db.shoppingList, async () => {
+    const open = (await db.shoppingList.toArray()).filter((item) => !item.checked);
+    const { fresh, listed } = withoutListed(sorted, open);
+    const addedAt = nowISO();
+    const items: ShoppingItem[] = fresh.map((entry) => ({
+      ...entry,
+      checked: false,
+      source: 'manual',
+      addedAt,
+    }));
+    const added = await db.shoppingList.bulkAdd(items, { allKeys: true });
+    return { added, alreadyListed: listed };
+  });
 }
