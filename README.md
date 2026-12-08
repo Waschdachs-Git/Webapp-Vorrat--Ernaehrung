@@ -26,6 +26,7 @@ Details zu Produkt und Design: [`PRODUCT.md`](./PRODUCT.md) ·
   „Zum Vorrat hinzufügen“: Produkte nacheinander scannen, Menge (aus der
   Packungsgröße vorausgefüllt) und MHD prüfen; der Listeneintrag wird
   zugeordnet und abgeräumt, gleiche Produkte werden zum Bestand addiert.
+  Vorbereitete Listen lassen sich als Datei dazuladen (siehe Datensicherung).
 - **Rezepte** – „Was kann ich kochen?", Spoonacular-Suche (Profil-Filter),
   eigene deutsche Rezepte, „Gekocht"-Buchung, fehlende Zutaten mit einem Tipp
   auf die Einkaufsliste. Startet mit einer Sammlung von 27 proteinreichen
@@ -57,6 +58,13 @@ npm run build     # Typecheck + Produktions-Build nach dist/
 npm run preview   # gebauten Build lokal ansehen
 npm run typecheck # nur TypeScript prüfen
 npm test          # Unit-Tests (Vitest): Zutaten-Abgleich, Import-Prüfung, Packungsgrößen
+```
+
+Browser-Prüfung des Einkaufslisten-Imports (nach `npm run build`; braucht
+Playwright mit Chromium, Anfragen an Dexie Cloud werden blockiert):
+
+```bash
+node scripts/check-shopping-import.mjs
 ```
 
 > **Kamera/Barcode** braucht HTTPS. Lokal reicht `localhost`; auf dem iPad muss
@@ -148,7 +156,47 @@ exportieren** (Profil → Einstellungen → Backup → Export). Das schützt vor
 Datenverlust, falls die Safari-Daten gelöscht werden. Wiederherstellen über
 Import.
 
-Ein Import ersetzt alle Daten. Die Datei wird vorher vollständig geprüft
+Ein Backup-Import ersetzt alle Daten. Die Datei wird vorher vollständig geprüft
 (`src/db/sanitize.ts`): unbrauchbare Zeilen werden übersprungen und gezählt,
 eine Datei, die kein Backup dieser App ist, wird abgelehnt, bevor etwas
 gelöscht wird.
+
+### Einkaufslisten
+
+Vorbereitete Einkaufslisten (z. B. ein Wochen-Einkauf) gehen über denselben
+Import-Knopf, ersetzen aber nichts: Ihre Einträge kommen nur **zur
+Einkaufsliste dazu**. Statt der Warnung fragt die App „N Einträge zur
+Einkaufsliste hinzufügen?“. Das Format:
+
+```json
+{
+  "app": "vorrat-ernaehrung-einkaufsliste",
+  "version": 1,
+  "items": [
+    { "name": "Magerquark", "category": "dairy", "amount": 1500, "unit": "g" },
+    { "name": "Bananen", "amount": 6, "unit": "pcs" },
+    { "name": "Haferflocken" }
+  ]
+}
+```
+
+- `name` ist Pflicht. Optional sind `category` (`fruit`, `vegetables`,
+  `bread`, `dairy`, `meat`, `grains`, `canned`, `condiments`, `snacks`,
+  `drinks`, `other`), `amount` (größer als 0) und `unit` (`g`, `ml` oder
+  `pcs` = Stück; nur zusammen mit `amount`). Fehlt die Kategorie, ordnet die
+  App den Eintrag selbst ein – wie beim Eintippen.
+- Jede Zeile wird nach denselben Regeln geprüft wie die Einkaufsliste in einem
+  Backup (`shoppingItem` in `src/db/sanitize.ts`). Zeilen ohne Namen werden
+  übersprungen, andere Felder (`id`, `checked` …) ignoriert: Neue Einträge
+  sind immer offen, „manuell“ und tragen den Zeitpunkt des Imports.
+- Was schon offen auf der Liste steht, wird übersprungen. Verglichen wird wie
+  überall in der App (`namesMatch` in `src/lib/match.ts`), also auch „Eier“
+  mit „Ei“. Danach meldet die App, wie viele Einträge hinzugefügt und wie
+  viele übersprungen wurden; „Rückgängig“ nimmt die neuen wieder weg.
+- Vorrat, Tagebuch, Rezepte, Profil und Einstellungen bleiben unverändert.
+- Der eigene `app`-Wert und das fehlende `tables` sind Absicht: Ältere
+  App-Versionen lehnen so eine Datei mit ihrer Fehlermeldung ab, statt mit
+  ihr alle Daten zu ersetzen.
+
+Einlesen und Prüfen: `src/lib/shoppingListFile.ts`; Schreiben:
+`importShoppingList` in `src/lib/backup.ts`.
