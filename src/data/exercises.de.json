@@ -1,1 +1,145 @@
-[]
+[
+ {
+  "id": "matrix-mg-pl71",
+  "name": "Hackenschmidt",
+  "nameEn": "Hack Squat Machine",
+  "primary": [
+   "quadriceps"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ],
+  "equipment": "machine",
+  "level": "beginner",
+  "steps": [
+   "Stelle dich mit dem ganzen Fuß auf die Plattform, etwa schulterbreit, die Zehen leicht nach außen.",
+   "Lehne Rücken und Hinterkopf fest an das Polster, die Schultern liegen unter den Schulterpolstern.",
+   "Löse die Sicherung und greife die Haltegriffe.",
+   "Senke dich kontrolliert ab, bis die Knie etwa 90° gebeugt sind. Die Knie zeigen dabei in Richtung der Zehen.",
+   "Drücke dich über die ganze Fußfläche wieder nach oben, ohne die Knie ganz durchzudrücken."
+  ],
+  "images": [],
+  "split": "legs",
+  "machine": "Matrix MG-PL71",
+  "scene": "hack-squat"
+ },
+ {
+  "id": "matrix-mg-mr690",
+  "name": "Kreuzheben",
+  "nameEn": "Deadlift",
+  "primary": [
+   "hamstrings",
+   "glutes",
+   "lower back"
+  ],
+  "secondary": [
+   "quadriceps",
+   "traps",
+   "forearms"
+  ],
+  "equipment": "barbell",
+  "level": "beginner",
+  "steps": [
+   "Stelle dich hüftbreit hin, die Stange liegt über der Fußmitte.",
+   "Beuge Hüfte und Knie und greife die Stange etwa schulterbreit. Der Rücken bleibt gerade, die Brust offen.",
+   "Spanne den Körper an und drücke dich mit den Beinen vom Boden weg. Die Stange bleibt nah am Körper.",
+   "Richte dich ganz auf: Hüfte nach vorn, Schultern zurück.",
+   "Senke die Stange kontrolliert wieder ab, zuerst die Hüfte nach hinten, dann die Knie."
+  ],
+  "images": [],
+  "split": "legs",
+  "machine": "Matrix MG-MR690",
+  "scene": "deadlift"
+ },
+ {
+  "id": "matrix-mg-pl70",
+  "name": "Beinpresse",
+  "nameEn": "Leg Press",
+  "primary": [
+   "quadriceps"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ],
+  "equipment": "machine",
+  "level": "beginner",
+  "steps": [
+   "Setze dich, der Rücken liegt flach an der Lehne, das Becken bleibt am Sitz.",
+   "Stelle die Füße etwa schulterbreit auf die Plattform und löse die Sicherung.",
+   "Senke die Plattform kontrolliert, bis die Knie etwa 90° gebeugt sind. Das Becken hebt nicht ab.",
+   "Drücke die Plattform über die ganze Fußfläche weg, ohne die Knie ganz durchzudrücken.",
+   "Sichere die Maschine nach dem letzten Satz wieder."
+  ],
+  "images": [],
+  "split": "legs",
+  "machine": "Matrix MG-PL70",
+  "scene": "leg-press"
+ },
+ {
+  "id": "matrix-mg-pl77",
+  "name": "Wadenheben",
+  "nameEn": "Calf Raise",
+  "primary": [
+   "calves"
+  ],
+  "secondary": [],
+  "equipment": "machine",
+  "level": "beginner",
+  "steps": [
+   "Stelle dich mit den Fußballen auf die Plattform, die Schultern liegen unter den Polstern.",
+   "Strecke die Beine fast ganz durch und löse die Sicherung.",
+   "Lass die Fersen kontrolliert nach unten sinken, bis du die Waden dehnst.",
+   "Drücke dich so hoch wie möglich auf die Zehenspitzen und halte oben kurz an."
+  ],
+  "images": [],
+  "split": "legs",
+  "machine": "Matrix MG-PL77",
+  "scene": "calf-raise"
+ },
+ {
+  "id": "matrix-g3-s71",
+  "name": "Beinstrecker",
+  "nameEn": "Leg Extension",
+  "primary": [
+   "quadriceps"
+  ],
+  "secondary": [],
+  "equipment": "machine",
+  "level": "beginner",
+  "steps": [
+   "Setze dich so, dass die Knie auf Höhe der Drehachse sind und der Rücken an der Lehne liegt.",
+   "Das Polster liegt knapp über den Füßen auf dem Schienbein. Halte dich an den Griffen fest.",
+   "Strecke die Beine, bis sie fast gerade sind, und spanne den Oberschenkel oben kurz an.",
+   "Lasse das Gewicht langsam zurück, ohne es abzulegen."
+  ],
+  "images": [],
+  "split": "legs",
+  "machine": "Matrix G3-S71",
+  "scene": "leg-extension"
+ },
+ {
+  "id": "matrix-mg-pl72",
+  "name": "Leg Curl (Beinbeuger)",
+  "nameEn": "Leg Curl",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": [
+   "calves"
+  ],
+  "equipment": "machine",
+  "level": "beginner",
+  "steps": [
+   "Lege dich bäuchlings hin, die Knie liegen knapp über der Bankkante, das Polster sitzt oberhalb der Fersen.",
+   "Halte dich an den Griffen fest und halte die Hüfte am Polster.",
+   "Beuge die Knie und ziehe die Fersen zum Gesäß.",
+   "Lasse das Gewicht langsam und kontrolliert wieder ab, bis die Beine fast gestreckt sind."
+  ],
+  "images": [],
+  "split": "legs",
+  "machine": "Matrix MG-PL72",
+  "scene": "leg-curl"
+ }
+]

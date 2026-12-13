@@ -5,6 +5,8 @@ Neuer Tab „Training“: Übungsbibliothek (deutsche Beschreibung + Animation),
 ## Entscheidungen
 - **Übungsdaten und Bilder:** free-exercise-db (Daten gemeinfrei; die **Bilder haben laut Projekt ungeklärte Urheberrechte** – bewusst nur für die private Nutzung gewählt). Bilder werden über jsDelivr geladen (fester Stand), nicht ins Projekt kopiert, und per Service Worker für offline gemerkt. Die Quelle ist in `src/lib/exercises.ts` gekapselt (`imageUrl`), damit sie sich austauschen lässt (Alternative: wger, CC-BY-SA, nur ~250 Übungen mit Bild/Video).
 - **Animation:** Start- und Endfoto blenden ineinander; bei „Bewegung reduzieren“ steht das Bild still.
+- **Eigene Animationen statt Fotos (für die Studio-Geräte):** Der Studio hat nur Matrix-Geräte, die Übungen werden auf die Geräte abgestimmt (Gerätenummer am Eintrag, z. B. MG-PL71). Die Erklärung ist eine selbst gebaute Strichfigur-Animation (`ExerciseFigure`, `exerciseScenes.tsx`): eine Pose ist wenige Zahlen, die Figur wird je Bild berechnet. Fotos aus free-exercise-db bleiben für Übungen ohne eigene Szene.
+- **Pläne bearbeiten:** Übungen aus der Bibliothek hinzufügen, entfernen und umsortieren (Phase 2).
 - **Katalog:** klein und von Hand gepflegt (`src/data/exercises.de.json`, Helfer: `scripts/exercises.mjs`). Der Nutzer nennt seine Übungen (Studio-Training); keine Komplett-Übersetzung.
 - **Tab-Leiste:** sechs Tabs.
 - **Kalorienziel:** Training wird nicht zusätzlich aufgerechnet (das Aktivitätslevel im Profil enthält es schon).
