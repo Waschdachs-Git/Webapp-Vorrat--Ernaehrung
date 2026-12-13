@@ -76,6 +76,17 @@ export default defineConfig({
         globIgnores: ['**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2'],
         runtimeCaching: [
           {
+            // Exercise pictures: fetched when first seen, then kept for offline.
+            urlPattern: ({ url }) =>
+              url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('/free-exercise-db@'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'exercise-images',
+              expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 180 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
             // External API calls: network-first with a cache fallback so the
             // app keeps working offline for already-seen data.
             urlPattern: ({ url }) =>

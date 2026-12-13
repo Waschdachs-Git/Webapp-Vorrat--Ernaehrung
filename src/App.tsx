@@ -30,9 +30,11 @@ const loadShopping = () => import('@/pages/Shopping');
 const loadRecipes = () => import('@/pages/Recipes');
 const loadProfile = () => import('@/pages/Profile');
 const loadSettings = () => import('@/pages/Settings');
+const loadTraining = () => import('@/pages/Training');
 const Shopping = lazy(() => loadShopping().then((m) => ({ default: m.Shopping })));
 const Recipes = lazy(() => loadRecipes().then((m) => ({ default: m.Recipes })));
 const Profile = lazy(() => loadProfile().then((m) => ({ default: m.Profile })));
+const Training = lazy(() => loadTraining().then((m) => ({ default: m.Training })));
 const Settings = lazy(() => loadSettings().then((m) => ({ default: m.Settings })));
 
 function prefetchPages(): void {
@@ -41,6 +43,7 @@ function prefetchPages(): void {
     void loadRecipes();
     void loadProfile();
     void loadSettings();
+    void loadTraining();
   };
   if ('requestIdleCallback' in window) {
     window.requestIdleCallback(run, { timeout: 3000 });
@@ -138,6 +141,7 @@ function AppShell(): ReactNode {
           <Route path="/vorrat" element={<Inventory />} />
           <Route path="/einkauf" element={<Shopping />} />
           <Route path="/rezepte" element={<Recipes />} />
+          <Route path="/training" element={<Training />} />
           <Route path="/profil" element={<Profile />} />
           <Route path="/einstellungen" element={<Settings />} />
           <Route path="*" element={<Navigate to="/heute" replace />} />
