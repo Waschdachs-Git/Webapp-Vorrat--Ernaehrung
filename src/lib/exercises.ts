@@ -35,6 +35,15 @@ export type EquipmentId =
   | 'e-z curl bar'
   | 'other';
 
+export type SplitId = 'push' | 'pull' | 'legs' | 'upper';
+
+export const SPLIT_LABELS: Record<SplitId, string> = {
+  push: 'Push',
+  pull: 'Pull',
+  legs: 'Beine',
+  upper: 'Oberkörper',
+};
+
 export type LevelId = 'beginner' | 'intermediate' | 'expert';
 
 export interface Exercise {
@@ -51,6 +60,12 @@ export interface Exercise {
   steps: string[];
   /** Image paths relative to the exercises folder, e.g. "Pullups/0.jpg". */
   images: string[];
+  /** Training day this exercise belongs to. */
+  split?: SplitId;
+  /** Gym machine, e.g. "Matrix MG-PL71". */
+  machine?: string;
+  /** Own movement animation (see exerciseScenes.tsx); replaces the photos. */
+  scene?: string;
 }
 
 export const MUSCLE_LABELS: Record<MuscleId, string> = {
@@ -129,6 +144,7 @@ export interface CatalogFilter {
   query: string;
   muscle: MuscleId | null;
   equipment: EquipmentId | null;
+  split?: SplitId | null;
 }
 
 /** Lower-case and umlaut-free: "Drücken", "drucken" and "druecken" are one word. */
@@ -149,7 +165,8 @@ export function filterExercises(list: Exercise[], f: CatalogFilter): Exercise[] 
         return false;
       }
       if (f.equipment && e.equipment !== f.equipment) return false;
-      const hay = fold(`${e.name} ${e.nameEn}`);
+      if (f.split && e.split !== f.split) return false;
+      const hay = fold(`${e.name} ${e.nameEn} ${e.machine ?? ''}`);
       return words.every((w) => hay.includes(w));
     })
     .sort((a, b) => a.name.localeCompare(b.name, 'de'));

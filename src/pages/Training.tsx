@@ -7,11 +7,13 @@ import {
   EQUIPMENT_LABELS,
   MUSCLE_LABELS,
   MUSCLE_ORDER,
+  SPLIT_LABELS,
   filterExercises,
   loadCatalog,
   type EquipmentId,
   type Exercise,
   type MuscleId,
+  type SplitId,
 } from '@/lib/exercises';
 
 /** Training tab. For now: the exercise library. */
@@ -21,6 +23,7 @@ export function Training(): ReactNode {
   const [query, setQuery] = useState('');
   const [muscle, setMuscle] = useState<MuscleId | null>(null);
   const [equipment, setEquipment] = useState<EquipmentId | null>(null);
+  const [split, setSplit] = useState<SplitId | null>(null);
   const [open, setOpen] = useState<Exercise | null>(null);
 
   useEffect(() => {
@@ -28,14 +31,19 @@ export function Training(): ReactNode {
   }, []);
 
   const shown = useMemo(
-    () => (catalog ? filterExercises(catalog, { query, muscle, equipment }) : []),
-    [catalog, query, muscle, equipment],
+    () => (catalog ? filterExercises(catalog, { query, muscle, equipment, split }) : []),
+    [catalog, query, muscle, equipment, split],
   );
   const equipmentInUse = useMemo(
     () => [...new Set((catalog ?? []).map((e) => e.equipment))],
     [catalog],
   );
-  const filtered = query.trim() !== '' || muscle !== null || equipment !== null;
+  const splitsInUse = useMemo(
+    () =>
+      (Object.keys(SPLIT_LABELS) as SplitId[]).filter((sp) => (catalog ?? []).some((e) => e.split === sp)),
+    [catalog],
+  );
+  const filtered = query.trim() !== '' || muscle !== null || equipment !== null || split !== null;
 
   return (
     <div className="pb-24">
@@ -62,6 +70,25 @@ export function Training(): ReactNode {
               className="pl-10"
             />
           </div>
+
+          {splitsInUse.length > 1 && (
+            <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1" role="group" aria-label="Trainingstag">
+              {splitsInUse.map((sp) => (
+                <button
+                  key={sp}
+                  type="button"
+                  aria-pressed={split === sp}
+                  onClick={() => setSplit(split === sp ? null : sp)}
+                  className={cx(
+                    'min-h-[36px] shrink-0 rounded-full px-3.5 text-[14px] font-medium transition-colors',
+                    split === sp ? 'bg-text text-bg' : 'bg-surface-2 text-muted active:opacity-70',
+                  )}
+                >
+                  {SPLIT_LABELS[sp]}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1" role="group" aria-label="Muskelgruppe">
             {MUSCLE_ORDER.filter((m) =>
@@ -112,7 +139,7 @@ export function Training(): ReactNode {
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[16px] text-text">{e.name}</span>
                       <span className="block truncate text-[12.5px] text-faint">
-                        {e.primary.map((m) => MUSCLE_LABELS[m]).join(', ')} · {EQUIPMENT_LABELS[e.equipment]}
+                        {e.primary.map((m) => MUSCLE_LABELS[m]).join(', ')} · {e.machine ?? EQUIPMENT_LABELS[e.equipment]}
                       </span>
                     </span>
                     <ChevronRight size={18} className="shrink-0 text-faint" />

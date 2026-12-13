@@ -2,6 +2,8 @@ import { type ReactNode } from 'react';
 import { BottomSheet } from './BottomSheet';
 import { Badge } from './ui';
 import { ExerciseAnimation } from './ExerciseAnimation';
+import { ExerciseFigure } from './ExerciseFigure';
+import { SCENES } from './exerciseScenes';
 import {
   EQUIPMENT_LABELS,
   LEVEL_LABELS,
@@ -21,9 +23,14 @@ export function ExerciseSheet({
     <BottomSheet open={!!exercise} onClose={onClose} title={exercise?.name ?? ''}>
       {exercise && (
         <div className="flex flex-col gap-5">
-          <ExerciseAnimation images={exercise.images} title={exercise.name} />
+          {exercise.scene && SCENES[exercise.scene] ? (
+            <ExerciseFigure scene={SCENES[exercise.scene]!} title={exercise.name} />
+          ) : (
+            <ExerciseAnimation images={exercise.images} title={exercise.name} />
+          )}
 
           <div className="flex flex-wrap gap-1.5">
+            {exercise.machine && <Badge tone="accent">{exercise.machine}</Badge>}
             <Badge tone="neutral">{EQUIPMENT_LABELS[exercise.equipment]}</Badge>
             <Badge tone="neutral">{LEVEL_LABELS[exercise.level]}</Badge>
           </div>
