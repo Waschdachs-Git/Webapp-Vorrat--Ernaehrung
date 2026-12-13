@@ -31,6 +31,10 @@ Details zu Produkt und Design: [`PRODUCT.md`](./PRODUCT.md) ·
   auf die Einkaufsliste. Startet mit einer Sammlung von 27 proteinreichen
   Alltagsrezepten (`src/db/recipePack.ts`, einmalig pro Konto angelegt,
   danach frei bearbeit- und löschbar).
+- **Training** (im Aufbau, Plan: `docs/FITNESS-PLAN.md`) – Übungsbibliothek mit
+  deutscher Anleitung und Animation (Start-/Endfoto). Der Katalog wird von Hand
+  gepflegt: `node scripts/exercises.mjs search|add`. Danach folgen Pläne,
+  Satz-Tracking und Muskel-Level.
 - **Profil** – Onboarding, Gesundheits-Berechnung (Mifflin-St Jeor), Tagesziele
   (überschreibbar), Gewichtsverlauf, Backup (JSON-Export/-Import).
 

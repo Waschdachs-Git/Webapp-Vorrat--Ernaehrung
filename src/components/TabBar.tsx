@@ -5,6 +5,7 @@ import {
   Package,
   ShoppingCart,
   CookingPot,
+  Dumbbell,
   User,
   type LucideIcon,
 } from 'lucide-react';
@@ -21,6 +22,7 @@ const TABS: Tab[] = [
   { to: '/vorrat', label: 'Vorrat', icon: Package },
   { to: '/einkauf', label: 'Einkauf', icon: ShoppingCart },
   { to: '/rezepte', label: 'Rezepte', icon: CookingPot },
+  { to: '/training', label: 'Training', icon: Dumbbell },
   { to: '/profil', label: 'Profil', icon: User },
 ];
 
